@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formm — Performance Style Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#EFEBE3;--panel:#FFF;--ink:#141310;--ink2:#6B675E;--ink3:#A8A399;--line:rgba(20,19,16,0.07);--green:#17A66E;--green-ink:#0E8A5A;--teal:#12C7AE;--amber:#E8912B;--blue:#3E8ED6;--red:#D9534F;--sand:#E5DFD3;--dark:#141712;--dark2:#1E2219;--sans:'Inter',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DED8CD;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 12px 50px}
+.hd{text-align:center;margin-bottom:12px}.hd h1{font-size:19px;font-weight:800}.hd h1 span{color:var(--green-ink)}.hd p{font-size:12px;color:#5f5b53;margin-top:3px;max-width:560px}
+.tag{display:inline-block;font-size:10px;font-weight:700;color:#8a5a14;background:#FCE9D6;border-radius:20px;padding:4px 11px;margin-top:8px}
+.device{width:392px;max-width:100%;height:812px;background:#000;border:9px solid #0b0b0b;border-radius:48px;overflow:hidden;position:relative;box-shadow:0 36px 84px -26px rgba(0,0,0,0.5)}
+.vp{position:absolute;inset:0;background:var(--bg);overflow:hidden}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}.scr.active{display:flex}
+.scr.dark{background:var(--dark)}
+.scroll{flex:1;overflow-y:auto}.scroll::-webkit-scrollbar{width:0}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 2px;font-size:11px;font-weight:600;color:var(--ink2);flex-shrink:0}
+.sbar.lt{color:rgba(255,255,255,0.75)}
+.pad{padding:8px 18px 18px}
+.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;flex-shrink:0}
+.icb{width:42px;height:42px;border-radius:13px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.icb.lt{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#fff}
+.navttl{font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px}
+/* landing hero */
+.sghero{position:relative;background:linear-gradient(150deg,#1E2219,#0f120d);border:1px solid rgba(18,199,174,0.22);border-radius:20px;padding:20px 18px;color:#fff;overflow:hidden;margin-top:6px}
+.sghero .glow{position:absolute;right:-30px;top:-30px;width:150px;height:150px;background:radial-gradient(circle,rgba(18,199,174,0.2),transparent 70%)}
+.sghero .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.sghero .t{font-size:23px;font-weight:900;letter-spacing:-0.03em;margin-top:5px;line-height:1.05}
+.sghero .s{font-size:12.5px;color:rgba(255,255,255,0.62);margin-top:8px;line-height:1.45}
+/* big entry cards */
+.entry{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:12px;cursor:pointer}
+.entry .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.entry .en{font-size:16px;font-weight:800;letter-spacing:-0.01em}
+.entry .ed{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.35}
+.chev{color:var(--ink3);flex-shrink:0}
+.sec-eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+/* list rows (materials / weather) */
+.lrow{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px;cursor:pointer}
+.lrow .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lrow .ln{font-size:15px;font-weight:800;letter-spacing:-0.01em}
+.lrow .ld{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.3}
+/* evidence badge */
+.ev{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:20px;padding:4px 10px}
+.ev.strong{background:rgba(23,166,110,0.2);color:#57d39e}
+.ev.mod{background:rgba(18,199,174,0.18);color:var(--teal)}
+.ev.lim{background:rgba(232,145,43,0.18);color:#f0a857}
+.ev.avoid{background:rgba(217,83,79,0.2);color:#e98581}
+/* dark detail cards */
+.dcard{background:#1E2219;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:18px;margin-bottom:13px;color:#fff}
+.dcard h3{font-size:15px;font-weight:800}
+.dcard p{font-size:13px;color:rgba(255,255,255,0.7);margin-top:7px;line-height:1.5}
+.dlabel{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:800}
+.dlabel.sci{color:#6BB2EC}
+.detailhero{border-radius:18px;padding:20px 18px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.detailhero .dn{font-size:24px;font-weight:900;letter-spacing:-0.03em;margin-top:10px}
+.detailhero .dd{font-size:13px;color:rgba(255,255,255,0.8);margin-top:6px;line-height:1.45}
+.wearlist{list-style:none;margin-top:10px}
+.wearlist li{display:flex;gap:10px;font-size:13px;color:rgba(255,255,255,0.78);line-height:1.45;margin-bottom:9px}
+.wearlist li .b{color:var(--teal);font-weight:800;flex-shrink:0}
+.sci-note{background:rgba(62,142,214,0.1);border:1px solid rgba(62,142,214,0.25);border-radius:14px;padding:14px;margin-bottom:13px}
+.disc{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.5;padding:13px;background:rgba(255,255,255,0.04);border-radius:12px}
+.i{stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+</style></head>
+<body>
+<div class="hd"><h1>Formm — <span>Performance Style Guide</span></h1>
+<p>Rebuilt around performance: how materials affect your output, what to wear in which weather, and the science underneath — with an honest evidence rating on every claim.</p>
+<div class="tag">CONCEPT — clickable</div></div>
+
+<div class="device"><div class="vp" id="vp"></div></div>
+
+<script>
+const SCR={};let CUR=null,hist=[];
+function go(id,push=true){const el=document.getElementById(id);if(!el){T('Coming soon');return;}document.querySelectorAll('.scr').forEach(s=>s.classList.remove('active'));if(push&&CUR)hist.push(CUR);CUR=id;el.classList.add('active');const s=el.querySelector('.scroll');if(s)s.scrollTop=0;}
+function back(){const p=hist.pop();if(p){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('active'));CUR=p;document.getElementById(p).classList.add('active');}else go('home',false);}
+function T(m){let t=document.createElement('div');t.textContent=m;t.style.cssText='position:absolute;bottom:40px;left:50%;transform:translateX(-50%);background:rgba(20,19,16,0.92);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:99;font-weight:600';document.getElementById('vp').appendChild(t);setTimeout(()=>t.remove(),1400);}
+const sbar='<div class="sbar"><span>9:41</span><span>&#9677; &#9626; &#9646;</span></div>';
+const sbarLt='<div class="sbar lt"><span>9:41</span><span>&#9677; &#9626; &#9646;</span></div>';
+function hdr(title,dark){const c=dark?'lt':'';return `<div class="nav">
+  <div class="icb ${c}" onclick="back()"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+  <div class="navttl" style="${dark?'color:#fff':''}">${title}</div>
+  <div class="icb ${c}" onclick="go('home',false)"><svg class="i" width="19" height="19" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>
+</div>`;}
+function evBadge(level){const m={strong:['strong','Strong evidence'],mod:['mod','Moderate evidence'],lim:['lim','Limited evidence'],avoid:['avoid','Best avoided']};const x=m[level];return `<span class="ev ${x[0]}">${x[1]}</span>`;}
+
+/* references */
+const REFS=[
+ ['Thermoregulation during exercise in the heat','Sports Medicine · 2007','https://pubmed.ncbi.nlm.nih.gov/17645370/'],
+ ['Human temperature regulation under heat stress','Physiological Reviews · 2022','https://pubmed.ncbi.nlm.nih.gov/35679471/'],
+ ['Clothing fabric does not affect thermoregulation in moderate heat','Med Sci Sports Exerc · 2001','https://read.qxmd.com/read/11740309/'],
+ ['Moisture-wicking shirt: physiological & perceptual responses in the heat','Applied Ergonomics · 2014','https://read.qxmd.com/read/24768089/'],
+ ['Compression garments & recovery from exercise: a meta-analysis','Sports Medicine · 2017','https://pubmed.ncbi.nlm.nih.gov/28434152/'],
+ ['Putting the squeeze on compression garments: a scoping review','Sports Medicine - Open · 2022','https://pmc.ncbi.nlm.nih.gov/articles/PMC9023423/'],
+ ['Merino wool thermoregulation research','Woolmark / NC State · industry-supported','https://www.woolmark.com/industry/newsroom/thermoregulation/'],
+];
+function refRow(r){return `<a href="${r[2]}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:11px;text-decoration:none;background:#1E2219;border:1px solid rgba(255,255,255,0.08);border-radius:13px;padding:12px 13px;margin-bottom:9px"><div style="width:30px;height:30px;border-radius:9px;background:rgba(62,142,214,0.16);color:#6BB2EC;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="i" width="15" height="15" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h10l4 4v12a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M8 11h8M8 15h5"/></svg></div><div style="flex:1"><div style="font-size:12px;font-weight:700;color:#fff;line-height:1.3">${r[0]}</div><div style="font-size:10px;color:rgba(255,255,255,0.5);font-weight:600;margin-top:2px">${r[1]}</div></div><svg class="i" width="15" height="15" viewBox="0 0 24 24" style="color:rgba(255,255,255,0.4);flex-shrink:0"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`;}
+
+/* starter looks */
+const LOOKS=[
+ ['The Hot-Day Runner','Outdoor run · heat','#E8912B',['Light wicking singlet or tee','Light-coloured shorts','Cap + SPF','Breathable road shoes'],'Maximises evaporative cooling and reflects the sun — keeps you running when the heat wants you to stop.','5196111'],
+ ['The Cold Start','Outdoor · cold morning','#6BB2EC',['Merino or wicking base layer','Fleece mid layer','Wind / water shell','Gloves + beanie'],'The layering system in one kit: dry base, warm middle, protective shell — shed a layer as you heat up.','2254135'],
+ ['The Lifter','Gym · strength','#17A66E',['Fitted wicking tee','Flexible shorts or joggers','Flat, stable shoes'],'A dry top and a firm, stable base — better force transfer through the floor on every rep.','3837781'],
+ ['The Rainy Miler','Run · wet','#12C7AE',['Breathable water-resistant shell','Synthetic or merino base','Grippy outsoles','Peaked cap'],'Staying dry is staying warm — the shell blocks rain while letting your own sweat escape.','26838402'],
+ ['The Travel Day','Travel + light movement','#8a857b',['Merino tee (odour-resistant)','Compression socks or tights','One easy layer'],'Merino handles back-to-back wear; compression\'s venous-return benefit is genuinely useful on long sits.','29205207'],
+];
+function lookPhoto(accent,id,alt){const url='https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=800&h=360&fit=crop';return `<div style="position:relative;height:150px;border-radius:14px;overflow:hidden;background:${hexA(accent,0.14)}"><img src="${url}" alt="${alt}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'"><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,${hexA(accent,0.4)})"></div></div>`;}
+/* garment glyphs for look visuals (type, not brand) */
+const GLYPH={
+ tee:'<path d="M8.5 4 4 7l2.2 3L8.5 8.6V20h7V8.6L17.8 10 20 7l-4.5-3a3.5 3.5 0 01-7 0z"/>',
+ tank:'<path d="M9 4 6 6l1.5 3L9 8V20h6V8l1.5 1L18 6l-3-2a3 3 0 01-6 0z"/>',
+ jacket:'<path d="M8.5 4 4 7l2.2 3L8.5 8.6V20h7V8.6L17.8 10 20 7l-4.5-3M12 4.5V20"/>',
+ shorts:'<path d="M6 5h12v4l-1.5 10h-3.3L12 12l-1.2 7H7.5L6 9z"/>',
+ shoe:'<path d="M3 15l1-4 3.5 1 1.5 2.5L20 17h1v3H3zM4 16.5h12"/>',
+ cap:'<path d="M4 14a8 6 0 0116 0zM12 8a6 6 0 00-8 6M20 15h2"/>',
+ glove:'<path d="M9 11V6.5a1.4 1.4 0 012.8 0V10m0-3.5V5a1.4 1.4 0 012.8 0v5m0-3a1.4 1.4 0 012.8 0v6a4.5 4.5 0 01-4.5 4.5H14l-4-4a1.4 1.4 0 012-2l1 1"/>',
+ sock:'<path d="M9 4h5v7.5l3.2 3.2a2.8 2.8 0 01-4 4L7 12.5V4z"/>'
+};
+function hexA(h,a){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}
+function lookBanner(accent,keys){return `<div style="background:${hexA(accent,0.1)};border-radius:14px;padding:16px 10px;display:flex;align-items:center;justify-content:center;gap:12px">${keys.map(k=>`<div style="width:46px;height:46px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 7px rgba(0,0,0,0.07)"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${GLYPH[k]}</svg></div>`).join('')}</div>`;}
+
+/* ================= HOME ================= */
+SCR.home=`${sbar}<div class="scroll"><div class="pad">
+ <div class="eyebrow" style="margin-top:4px">Powered by sports science</div>
+ <div class="sghero" style="margin-top:8px">
+   <div class="glow"></div>
+   <div class="k">Dress to perform</div>
+   <div class="t">What you wear<br>changes how you move</div>
+   <div class="s">The right fabric keeps you dry, cool and supported. The wrong one fights your body. Here's how to kit up for better output — and the science behind it.</div>
+ </div>
+
+ <div class="sec-eyebrow" style="margin-top:20px">Explore the guide</div>
+ <div class="entry" onclick="go('materials')">
+   <div class="ic" style="background:#DCF3E8;color:var(--green-ink)"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M4 7l4-3 4 3 4-3 4 3v4l-2 1v8H6v-8l-2-1z"/></svg></div>
+   <div style="flex:1"><div class="en">Materials & Performance</div><div class="ed">Which fabrics help you — and which hold you back</div></div>
+   <svg class="i chev" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+ </div>
+ <div class="entry" onclick="go('weather')">
+   <div class="ic" style="background:rgba(62,142,214,0.14);color:var(--blue)"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M17 17a4 4 0 000-8 6 6 0 00-11 2 3.5 3.5 0 00.5 6z"/><path d="M8 20l-1 2M12 20l-1 2M16 20l-1 2"/></svg></div>
+   <div style="flex:1"><div class="en">Dress for the Weather</div><div class="ed">What to wear in heat, cold, rain & wind to perform</div></div>
+   <svg class="i chev" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+ </div>
+ <div class="entry" onclick="go('science')">
+   <div class="ic" style="background:rgba(62,142,214,0.14);color:var(--blue)"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M9 3v6l-5 9a2 2 0 002 3h12a2 2 0 002-3l-5-9V3"/><path d="M8 3h8"/></svg></div>
+   <div style="flex:1"><div class="en">The Science</div><div class="ed">Thermoregulation, cooling & the layering system</div></div>
+   <svg class="i chev" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+ </div>
+
+ <div class="entry" onclick="go('looks')">
+   <div class="ic" style="background:rgba(232,145,43,0.14);color:var(--amber)"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M6 3l6 3 6-3 2 6-3 2v10H7V11L4 9z"/></svg></div>
+   <div style="flex:1"><div class="en">Starter Looks</div><div class="ed">5 ready-made kits, each built for its conditions</div></div>
+   <svg class="i chev" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+ </div>
+
+ <div class="entry" onclick="go('evidence')" style="background:var(--sand);border-color:transparent">
+   <div class="ic" style="background:#fff;color:var(--ink2)"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+   <div style="flex:1"><div class="en" style="font-size:14px">How we rate evidence</div><div class="ed">Our honesty policy + sources</div></div>
+   <svg class="i chev" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+ </div>
+ <div style="height:8px"></div>
+</div></div>`;
+
+/* ================= MATERIALS ================= */
+const MATS=[
+ ['wick','Moisture-wicking synthetics','Polyester & blends that pull sweat off your skin','mod','#DCF3E8','var(--green-ink)',
+  'Engineered polyester and nylon blends move sweat away from your skin to the fabric surface, where it evaporates. You stay drier, lighter and chafe less — so you can keep output up for longer without a soaked, heavy top dragging on you.',
+  'Sweat only cools you when it evaporates. Synthetic fibres barely absorb water (low moisture regain, ~0.4%), so moisture sits on the outer surface and evaporates fast — keeping evaporative cooling working and your core temperature in check.',
+  ['A fitted or lightly loose wicking tee for most training','Darker colours for gym, lighter for outdoor heat','Pair with flatlock/seamless seams to kill chafe']],
+ ['merino','Merino wool','Natural fibre that regulates temperature & resists odour','mod','rgba(18,199,174,0.14)','var(--teal)',
+  'Merino buffers temperature in both directions — warm when it is cool, breathable when it is warm — and resists odour over long or repeated sessions. A strong choice for outdoor training and travel where you sweat, cool down, and go again.',
+  'Merino\'s crimped fibres trap insulating air, and the wool can absorb up to ~35% of its weight in moisture vapour before feeling wet, releasing heat as it does. Natural antimicrobial properties slow the odour-causing bacteria that thrive on synthetics.',
+  ['A merino base layer for cold or variable outdoor sessions','Lighter merino tees for travel and back-to-back days','Avoid heavy abrasion — merino is less rugged than synthetics']],
+ ['compression','Compression wear','Snug garments with graduated pressure','lim','rgba(232,145,43,0.14)','var(--amber)',
+  'Compression tights and tops apply graduated pressure to the limbs. The clearest benefit people report is a supported, "held-together" feel and reduced muscle soreness after hard sessions — more a recovery and comfort aid than a proven performance booster.',
+  'The theory: pressure supports venous return and reduces muscle oscillation (vibration) during impact, and may sharpen proprioception. The evidence is genuinely mixed — most studies show little to no change in raw performance, but more consistent benefits for perceived recovery and reduced next-day soreness.',
+  ['Use for recovery and comfort, not as a shortcut to performance','Great for long travel days (the venous-return effect is real there)','Fit matters — too loose does nothing, too tight restricts']],
+ ['cotton','Cotton (for training)','The classic — but it works against you when you sweat','avoid','rgba(217,83,79,0.14)','var(--red)',
+  'Cotton feels great dry, but for sweaty training it is the one to leave at home. It soaks up sweat and holds it, turning heavy and clingy, chafing your skin, and in the cold it chills you as that trapped water sits against your body.',
+  '"Cotton kills" is a mountaineering saying for a reason. Cotton has very high moisture regain (~8–25%): it absorbs sweat into the fibre instead of letting it evaporate off the surface. Wet cotton loses most of its insulating value and keeps pulling heat from you long after you\'ve cooled down.',
+  ['Fine for the walk to the gym or a rest day','Swap for wicking synthetics or merino the moment you\'ll sweat','Never your base layer in the cold or the rain']],
+ ['footwear','Footwear','Match the shoe to the surface and the task','mod','rgba(62,142,214,0.14)','var(--blue)',
+  'The right shoe steadies your platform and protects your joints. Stable, flatter shoes help you feel the floor for lifting; cushioned, flexible shoes absorb impact for running. The wrong pair quietly drags your form and your output down.',
+  'Your feet are your base of support — footwear changes the ground-reaction forces travelling up the chain. A firm, stable sole gives a better force platform for strength work; cushioning attenuates repetitive impact for running. Surface-right grip reduces slip and the energy you waste stabilising.',
+  ['Flat, firm soles for squats, deadlifts and lifting','Cushioned, flexible shoes for running and HIIT','Grippy outsoles for wet or outdoor surfaces']],
+];
+SCR.materials=`${sbar}${hdr('Materials & Performance')}
+<div class="scroll"><div class="pad" style="padding-top:2px">
+ <p style="font-size:12.5px;color:var(--ink2);line-height:1.5;margin-bottom:14px">Fabric isn't fashion here — it decides how dry, cool and supported you stay. Each one is rated for how strong the evidence actually is.</p>
+ ${MATS.map(m=>`<div class="lrow" onclick="go('m_${m[0]}')"><div class="ic" style="background:${m[4]};color:${m[5]}"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M4 7l4-3 4 3 4-3 4 3v4l-2 1v8H6v-8l-2-1z"/></svg></div><div style="flex:1"><div class="ln">${m[1]}</div><div class="ld">${m[2]}</div><div style="margin-top:7px">${evBadge(m[3])}</div></div><svg class="i chev" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>`).join('')}
+ <div style="height:8px"></div>
+</div></div>`;
+// material detail screens
+MATS.forEach(m=>{const grad={strong:'#0E8A5A,#0b6e48',mod:'#12877a,#0d5e55',lim:'#b5721f,#8a5616',avoid:'#a53e3b,#7c2d2b'}[m[3]];
+ SCR['m_'+m[0]]=`${sbarLt}${hdr('<span>'+m[1]+'</span>',true)}
+ <div class="scroll"><div class="pad" style="padding-top:2px">
+  <div class="detailhero" style="background:linear-gradient(150deg,${grad})">${evBadge(m[3])}<div class="dn">${m[1]}</div><div class="dd">${m[2]}</div></div>
+  <div class="dcard"><div class="dlabel">What it does for you</div><p>${m[6]}</p></div>
+  <div class="sci-note"><div class="dlabel sci">The science</div><p style="font-size:13px;color:rgba(255,255,255,0.78);margin-top:7px;line-height:1.5">${m[7]}</p></div>
+  <div class="dcard"><div class="dlabel">How to wear it</div><ul class="wearlist">${m[8].map(w=>`<li><span class="b">—</span><span>${w}</span></li>`).join('')}</ul></div>
+  <div style="height:8px"></div>
+ </div></div>`;});
+
+/* ================= WEATHER ================= */
+const WX=[
+ ['hot','Hot & humid','#E8912B','rgba(232,145,43,0.14)','var(--amber)','M12 3v2M12 19v2M5 12H3M21 12h-2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  'Your only real cooling tool is sweat evaporating. Everything you wear should help that happen — or at least not block it.',
+  ['Light, loose or wicking tops — let air move across the skin','Light colours to reflect, not absorb, the sun','Minimal coverage; a cap and SPF for sun, not extra cloth','Skip cotton — once it\'s soaked it stops you cooling'],
+  'In heat and humidity, evaporation is throttled because the air is already moist. Loose, breathable, light-coloured kit maximises airflow and radiant reflection so the sweat you do produce can still evaporate and carry heat away.'],
+ ['cold','Cold','#6BB2EC','rgba(62,142,214,0.14)','var(--blue)','M12 2v20M12 2l4 4M12 2L8 6M12 22l4-4M12 22l-4-4M2 12h20M2 12l4-4M2 12l4 4M22 12l-4-4M22 12l-4 4',
+  'The goal is to stay warm without sweating through your layers — a wet base layer in the cold is how you get cold fast.',
+  ['Base layer: thin, wicking or merino — never cotton','Mid layer: fleece or wool to trap warm air','Outer: a wind/water shell you can open or shed','Cover the extremities — hands, ears, head lose heat fast'],
+  'Still air is the insulator, so layers work by trapping warm air next to you. The wicking base moves sweat off your skin so it doesn\'t chill you; the mid layer holds heat; the shell blocks wind and rain that would strip that warmth away. Shed layers before you sweat, not after.'],
+ ['rain','Rain & wet','#5DCAA5','rgba(18,199,174,0.14)','var(--teal)','M7 13a5 5 0 010-10 7 7 0 0113 3 4 4 0 010 8H7z M8 19l-1 3M12 19l-1 3M16 19l-1 3',
+  'Staying dry keeps you warm and keeps your grip. The enemy is a soaked layer that won\'t dry and a slick sole.',
+  ['A water-resistant, breathable shell — sheds rain, lets sweat out','Synthetic or merino under it, never cotton','Grippy outsoles for wet ground','A cap brim to keep rain off your face'],
+  'A wet layer against the skin conducts heat away roughly 25× faster than dry air, so staying dry is really about staying warm and keeping output up. A breathable shell is the balance — it blocks incoming rain while letting your own sweat vapour escape, so you don\'t soak from the inside.'],
+ ['wind','Windy','#A8A399','rgba(168,163,153,0.18)','#8a857b','M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h9a2.5 2.5 0 11-2.5 2.5',
+  'Wind steals heat far faster than still cold air. A thin windproof front is worth more than a thick woolly that lets air through.',
+  ['A windproof outer layer — even a light one changes everything','Windproof front panels for cycling or running into wind','Seal the gaps: cuffs, hem and collar','Layer under it for warmth; the shell does the blocking'],
+  'Wind strips away the thin boundary layer of warm air your body builds around itself — the "wind chill" effect. A windproof shell restores that boundary, which is why a light windproof layer can feel dramatically warmer than a thicker but air-permeable one.'],
+];
+SCR.weather=`${sbar}${hdr('Dress for the Weather')}
+<div class="scroll"><div class="pad" style="padding-top:2px">
+ <p style="font-size:12.5px;color:var(--ink2);line-height:1.5;margin-bottom:14px">Your body is always trying to hold ~37°C. Dressing for the conditions means helping it — not fighting it — so more of your energy goes into the work.</p>
+ ${WX.map(w=>`<div class="lrow" onclick="go('w_${w[0]}')"><div class="ic" style="background:${w[3]};color:${w[4]}"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="${w[5]}"/></svg></div><div style="flex:1"><div class="ln">${w[1]}</div><div class="ld">${w[6]}</div></div><svg class="i chev" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>`).join('')}
+ <div style="height:8px"></div>
+</div></div>`;
+WX.forEach(w=>{SCR['w_'+w[0]]=`${sbarLt}${hdr('<span>'+w[1]+'</span>',true)}
+ <div class="scroll"><div class="pad" style="padding-top:2px">
+  <div class="detailhero" style="background:linear-gradient(150deg,#1E2219,#0f120d);border:1px solid rgba(255,255,255,0.08)"><div style="width:44px;height:44px;border-radius:13px;background:${w[3]};color:${w[4]};display:flex;align-items:center;justify-content:center"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="${w[5]}"/></svg></div><div class="dn">${w[1]}</div><div class="dd">${w[6]}</div></div>
+  <div class="dcard"><div class="dlabel">What to wear</div><ul class="wearlist">${w[7].map(x=>`<li><span class="b">—</span><span>${x}</span></li>`).join('')}</ul></div>
+  <div class="sci-note"><div class="dlabel sci">Why it works</div><p style="font-size:13px;color:rgba(255,255,255,0.78);margin-top:7px;line-height:1.5">${w[8]}</p></div>
+  <div style="height:8px"></div>
+ </div></div>`;});
+
+/* ================= THE SCIENCE ================= */
+SCR.science=`${sbarLt}${hdr('<span>The Science</span>',true)}
+<div class="scroll"><div class="pad" style="padding-top:2px">
+ <p style="font-size:13px;color:rgba(255,255,255,0.68);line-height:1.5;margin-bottom:14px">Four ideas explain almost every clothing decision in this guide.</p>
+ <div class="dcard"><div class="dlabel sci">01 · Thermoregulation</div><h3 style="margin-top:7px">Your body defends 37°C</h3><p>You're a furnace holding a near-constant core temperature. Exercise pours out heat; your body sheds it mainly through sweat and blood flow to the skin. Every garment either helps that process or gets in its way — that's the whole game.</p></div>
+ <div class="dcard"><div class="dlabel sci">02 · Evaporative cooling</div><h3 style="margin-top:7px">Sweat only cools when it evaporates</h3><p>Dripping sweat does nothing; sweat turning to vapour pulls real heat off you. Wicking fabrics move sweat to a surface where it can evaporate. Fabrics that soak and hold it (hello, cotton) trap the water and shut the cooling down.</p><p style="font-size:11.5px;color:rgba(255,255,255,0.5);margin-top:9px"><strong style="color:#6BB2EC">Honest caveat:</strong> in <em>moderate</em> conditions, studies show fabric choice changes how <em>dry and comfortable</em> you feel more than it shifts your core temperature. The bigger thermoregulatory wins show up in real heat.</p></div>
+ <div class="dcard"><div class="dlabel sci">03 · The layering system</div><h3 style="margin-top:7px">Base, mid, shell — three jobs</h3><p><strong style="color:#fff">Base</strong> moves sweat off your skin. <strong style="color:#fff">Mid</strong> traps warm air for insulation. <strong style="color:#fff">Shell</strong> blocks wind and rain. Add or shed layers to match the effort — the aim is to never soak your base in sweat.</p></div>
+ <div class="dcard"><div class="dlabel sci">04 · Support & proprioception</div><h3 style="margin-top:7px">Fit can change how you feel</h3><p>Snug kit and the right footwear can improve your sense of where your body is and how stable your base is. The performance gains here are modest and debated — compression's clearest, best-evidenced benefit is for <em>recovery and perceived soreness</em>, not raw output.</p></div>
+ <div class="disc"><strong style="color:rgba(255,255,255,0.8)">The honest line:</strong> clothing optimises the conditions you move in — it doesn't replace training. The biggest wins are staying dry, warm or cool enough to keep going; everything past that is marginal.</div>
+ <div style="margin-top:16px"><div class="dlabel sci">The research behind this</div><p style="font-size:11.5px;color:rgba(255,255,255,0.5);margin:7px 0 11px;line-height:1.5">Tap any study to open it. We cite peer-reviewed work where it exists, and flag where evidence is industry-supported or thin.</p>${REFS.map(refRow).join('')}</div>
+ <div style="height:8px"></div>
+</div></div>`;
+
+/* ================= EVIDENCE ================= */
+SCR.evidence=`${sbar}${hdr('How We Rate Evidence')}
+<div class="scroll"><div class="pad" style="padding-top:2px">
+ <p style="font-size:12.5px;color:var(--ink2);line-height:1.5;margin-bottom:14px">Formm is powered by sports science, so we won't dress up a marketing claim as a fact. Every claim in this guide carries one of these.</p>
+ <div style="background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:11px"><div style="margin-bottom:8px">${evBadge('strong')}</div><div style="font-size:13px;color:var(--ink2);line-height:1.45">Consistent, well-supported research. You can rely on it.</div></div>
+ <div style="background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:11px"><div style="margin-bottom:8px">${evBadge('mod')}</div><div style="font-size:13px;color:var(--ink2);line-height:1.45">Good support and sound mechanism, with some open questions.</div></div>
+ <div style="background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:11px"><div style="margin-bottom:8px">${evBadge('lim')}</div><div style="font-size:13px;color:var(--ink2);line-height:1.45">Mixed or thin evidence — plausible, but don't bank on it.</div></div>
+ <div style="background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:11px"><div style="margin-bottom:8px">${evBadge('avoid')}</div><div style="font-size:13px;color:var(--ink2);line-height:1.45">Good evidence this works against you for the stated use.</div></div>
+ <div style="background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:11px"><div class="sec-eyebrow" style="margin-bottom:4px">The research</div><div style="font-size:12.5px;color:var(--ink2);line-height:1.5">The full, tappable list of studies behind this guide lives in <strong style="color:var(--ink)">The Science → the research behind this</strong>. Key sources: thermoregulation reviews (Sports Medicine 2007; Physiological Reviews 2022), moisture-wicking vs fabric trials (Applied Ergonomics 2014; Med Sci Sports Exerc 2001), and compression meta-analyses (Sports Medicine 2017; Sports Med - Open 2022).</div></div>
+ <div style="font-size:11px;color:var(--ink3);line-height:1.5;padding:13px;background:var(--sand);border-radius:12px;margin-top:6px"><strong>Disclaimer:</strong> general movement and apparel education, not medical or prescriptive advice. Merino thermoregulation claims draw partly on industry-supported research and are rated accordingly. Kit is personal — test what works for you.</div>
+ <div style="height:8px"></div>
+</div></div>`;
+
+/* ================= STARTER LOOKS ================= */
+SCR.looks=`${sbar}${hdr('Starter Looks')}
+<div class="scroll"><div class="pad" style="padding-top:2px">
+ <p style="font-size:12.5px;color:var(--ink2);line-height:1.5;margin-bottom:14px">Five kits to start with — each one built for its conditions, with the reason it works.</p>
+ <div style="font-size:10px;color:var(--ink3);margin-bottom:12px">Photos: Pexels — free licence · placeholders for your own shoot</div>
+ ${LOOKS.map(l=>`<div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px">
+   <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:16px;font-weight:800;letter-spacing:-0.01em">${l[0]}</div><span style="font-size:10px;font-weight:800;color:#fff;background:${l[2]};border-radius:20px;padding:4px 10px">${l[1]}</span></div>
+   <div style="margin-top:12px">${lookPhoto(l[2],l[5],l[0])}</div>
+   <ul style="list-style:none;margin-top:12px">${l[3].map(k=>`<li style="display:flex;gap:9px;font-size:13px;color:var(--ink);font-weight:600;line-height:1.4;margin-bottom:7px"><span style="color:${l[2]};font-weight:800">—</span><span>${k}</span></li>`).join('')}</ul>
+   <div style="font-size:12px;color:var(--ink2);line-height:1.45;margin-top:4px;padding-top:11px;border-top:1px solid var(--line)"><strong style="color:var(--green-ink)">Why:</strong> ${l[4]}</div>
+ </div>`).join('')}
+ <div style="height:8px"></div>
+</div></div>`;
+
+/* mount */
+const vp=document.getElementById('vp');
+const DARK=new Set(['science','evidence']);
+Object.entries(SCR).forEach(([id,html])=>{const d=document.createElement('div');d.className='scr'+((id.startsWith('m_')||id.startsWith('w_')||id==='science')?' dark':'');d.id=id;d.innerHTML=html;vp.appendChild(d);});
+go('home',false);
+</script>
+</body></html>
