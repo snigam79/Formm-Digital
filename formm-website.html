@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formm — Making Movement Measurable</title>
+<title>Formm — Fix Your Formm</title>
 <meta name="theme-color" content="#F4F1EA">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:var(--bg2
 .team .head{text-align:center;margin-bottom:56px}
 .team .head h2{font-size:38px;font-weight:800;letter-spacing:-0.03em}
 .team .head p{font-size:16px;color:var(--ink2);margin-top:12px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.55}
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;margin:0 auto}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:640px;margin:0 auto}
 @media(max-width:760px){.tgrid{grid-template-columns:1fr;max-width:420px}}
 .tcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;text-align:center;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
 .tcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(20,19,16,0.2);border-color:rgba(23,166,110,0.3)}
@@ -250,8 +250,7 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
 .i{stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
 
 /* ===== HIGH PERFORMANCE CENTRE ===== */
-.hp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media(max-width:900px){.hp-grid{grid-template-columns:1fr 1fr}}
+.hp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 @media(max-width:560px){.hp-grid{grid-template-columns:1fr}}
 .hp-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
 .hp-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(20,19,16,0.25);border-color:rgba(23,166,110,0.35)}
@@ -289,19 +288,19 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
 <div id="scrollprog"></div>
 <nav id="nav"><div class="wrap">
   <a href="#top" class="brand"><span class="lg" id="navlg"></span>Formm</a>
-  <div class="nlinks"><a href="#measure">How it works</a><a href="#what">What we measure</a><a href="#why">Why Formm</a><a href="#team">Team</a><a href="#performance">High Performance Centre</a></div>
+  <div class="nlinks"><a href="#measure">How it works</a><a href="#what">What we measure</a><a href="#performance">High Performance Centre</a><a href="#why">Why Formm</a><a href="#team">Team</a></div>
   <div style="display:flex;align-items:center;gap:14px">
     <a href="#get" class="nbtn">Get the app</a>
     <button class="burger" onclick="document.getElementById('mm').classList.toggle('open')"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </div>
-<div class="mmenu" id="mm"><a href="#measure">How it works</a><a href="#what">What we measure</a><a href="#why">Why Formm</a><a href="#team">Team</a><a href="#performance">High Performance Centre</a></div>
+<div class="mmenu" id="mm"><a href="#measure">How it works</a><a href="#what">What we measure</a><a href="#performance">High Performance Centre</a><a href="#why">Why Formm</a><a href="#team">Team</a></div>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="eyebrow reveal">Movement Intelligence</div>
-  <h1 class="reveal">Making Movement<br><span class="m">Measurable.</span></h1>
+  <h1 class="reveal">Fix Your<br><span class="m">Formm.</span></h1>
   <p class="reveal">The quality of how you move is now a number you can see, track, and improve — from your phone camera.</p>
   <div class="cta reveal"><a href="#get" class="btn">Get the app</a><a href="#measure" class="btn ghost">See how it works</a></div>
   <div class="scrollhint">SCROLL<svg class="i" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
@@ -321,7 +320,7 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
         <div class="ptext">
           <div class="pstep" id="pstep">01 · Movement</div>
           <h2 id="ptitle">Raw movement, seen.</h2>
-          <p id="pbody">Your phone camera reads your body's movement — no sensor, no wearable. Just the movement itself.</p>
+          <p id="pbody">Your phone camera reads your body's movement. Just the movement itself.</p>
           <div class="metrics" id="metricsBox">
             <div class="metric" data-m="0"><span class="mn">Range of motion</span><span class="mv">Full</span></div>
             <div class="metric" data-m="1"><span class="mn">Depth</span><span class="mv">Good</span></div>
@@ -342,7 +341,7 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
 <!-- STATEMENT (our own idea, not Jeani's) -->
 <section class="statement"><div class="narrow">
   <h2 class="reveal">Strength has a number.<br>Speed has a number.<br><span class="em">Form never did.</span></h2>
-  <p class="reveal">How much you lift, how fast you run — both are numbers. But how well you move was always a feeling. We've made it measurable.</p>
+  <p class="reveal">How much you lift, how fast you run — both are numbers. But how well you move was always a feeling.</p>
 </div></section>
 
 <!-- WHAT WE MEASURE -->
@@ -365,7 +364,7 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
       <h2 style="font-size:40px;font-weight:800;letter-spacing:-0.03em;line-height:1.08;margin-top:14px">See exactly how you moved.</h2>
       <p style="font-size:17px;color:var(--ink2);margin-top:16px;max-width:460px;line-height:1.5">Pick an exercise, scan a set, and get your Formm Score with a rep-by-rep breakdown. Every scan is saved — replay it, rewind to where your form slipped, and watch the skeleton track you frame by frame.</p>
       <div class="reel-caption" id="reelCap">Select an exercise</div>
-      <div class="reel-dots"><span class="rdot on" data-i="0"></span><span class="rdot" data-i="1"></span><span class="rdot" data-i="2"></span><span class="rdot" data-i="3"></span><span class="rdot" data-i="4"></span></div>
+      <div class="reel-dots"><span class="rdot on" data-i="0"></span><span class="rdot" data-i="1"></span><span class="rdot" data-i="2"></span><span class="rdot" data-i="3"></span></div>
     </div>
     <div class="reveal reel-stage">
       <div class="reel-phone">
@@ -380,15 +379,15 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
   <div class="head reveal" style="text-align:center;max-width:620px;margin:0 auto 54px">
     <div class="eyebrow" style="color:var(--green-ink);margin-bottom:12px">High Performance Centre</div>
     <h2 style="font-size:38px;font-weight:800;letter-spacing:-0.03em">Built for athletes who train seriously.</h2>
-    <p style="font-size:17px;color:var(--ink2);margin-top:12px">Six tools that give coaches and self-coached athletes the data layer serious training demands.</p>
+    <p style="font-size:17px;color:var(--ink2);margin-top:12px">Four tools that give coaches and self-coached athletes the data layer serious training demands.</p>
   </div>
   <div class="hp-grid">
 
-    <!-- Card 1: Training Load -->
+    <!-- Card 1: Load Monitoring -->
     <div class="hp-card reveal">
-      <div class="hp-card-icon"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
-      <h3>Training Load</h3>
-      <p>ACWR-based load monitoring. Know whether you're in the ideal training zone or pushing into injury territory.</p>
+      <div class="hp-card-icon" style="background:#E3F3EC"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green-ink)" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
+      <h3>Load Monitoring</h3>
+      <p style="margin-bottom:14px">ACWR — are you ramping too fast? Know whether you're in the ideal training zone or pushing into injury territory.</p>
       <table class="hp-zones">
         <tr><th>ACWR</th><th>Zone</th></tr>
         <tr><td><span class="hp-zone-dot" style="background:#9a958b"></span>&lt; 0.5</td><td style="color:var(--ink3)">Losing fitness</td></tr>
@@ -399,77 +398,88 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
       </table>
     </div>
 
-    <!-- Card 2: Injury Watch -->
+    <!-- Card 2: Performance -->
     <div class="hp-card reveal">
-      <div class="hp-card-icon"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2a7 7 0 100 14A7 7 0 0012 2z"/><path d="M12 16v6M8 20h8"/></svg></div>
-      <h3>Injury Watch</h3>
-      <p>A 3D body map flags asymmetry and stress zones session by session, so you spot warning signs before they become injuries.</p>
-      <div class="hp-watchrow">
-        <span class="hp-watchdot ok"></span>
-        <span class="hp-watchrow-label">Left knee</span>
-        <span class="hp-watchrow-status ok">Clear</span>
-      </div>
-      <div class="hp-watchrow">
-        <span class="hp-watchdot warn"></span>
-        <span class="hp-watchrow-label">Right hip</span>
-        <span class="hp-watchrow-status warn">Watch</span>
-      </div>
-      <div class="hp-watchrow">
-        <span class="hp-watchdot ok"></span>
-        <span class="hp-watchrow-label">Lower back</span>
-        <span class="hp-watchrow-status ok">Clear</span>
-      </div>
-    </div>
-
-    <!-- Card 3: Daily Check-ins -->
-    <div class="hp-card reveal">
-      <div class="hp-card-icon"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-      <h3>Daily Check-ins</h3>
-      <p>Quick pre-session readiness questions — sleep, soreness, energy — feed your load model so your score reflects how you actually were, not just how you moved.</p>
-      <div class="hp-pill-row" style="margin-top:16px">
-        <span class="hp-pill ok">Sleep: 8h</span>
-        <span class="hp-pill ok">Energy: High</span>
-        <span class="hp-pill warn">Soreness: Legs</span>
-      </div>
-    </div>
-
-    <!-- Card 4: Wearable Cross-checks -->
-    <div class="hp-card reveal">
-      <div class="hp-card-icon"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
-      <h3>Wearable Cross-checks</h3>
-      <p>Connect Apple Watch or Garmin. Heart rate and HRV sit alongside your Formm Score so you see recovery and form in one view.</p>
-      <div class="hp-gauge-wrap" style="margin-top:14px">
-        <div class="hp-gauge-num">62</div>
-        <div class="hp-gauge-sub">Resting HR · this morning</div>
-        <span class="hp-gauge-status">Recovery: Good</span>
-      </div>
-    </div>
-
-    <!-- Card 5: Gait Asymmetry -->
-    <div class="hp-card reveal">
-      <div class="hp-card-icon"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-      <h3>Gait Asymmetry</h3>
-      <p>Side-by-side left vs right analysis across your movement history. Catch compensation patterns before they compound.</p>
-      <div class="hp-metric-row">
+      <div class="hp-card-icon" style="background:#E0EEF9"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7BC4" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
+      <h3>Performance</h3>
+      <p>What works for you — ROM, symmetry, control. Track which parameters trend up and which expose your weak points across every session.</p>
+      <div class="hp-metric-row" style="margin-top:16px">
         <div>
-          <div class="hp-metric-num">3.2<span style="font-size:18px;font-weight:700">%</span></div>
-          <div class="hp-metric-label">L/R asymmetry index</div>
+          <div class="hp-metric-num">87<span style="font-size:18px;font-weight:700">%</span></div>
+          <div class="hp-metric-label">Avg symmetry · this week</div>
         </div>
-        <div class="hp-metric-status">Within range</div>
+        <div class="hp-metric-status">+3% vs last week</div>
+      </div>
+      <div class="hp-pill-row" style="margin-top:14px">
+        <span class="hp-pill ok">ROM: Good</span>
+        <span class="hp-pill warn">Control: Watch</span>
       </div>
     </div>
 
-    <!-- Card 6: Weekly Jump Test -->
+    <!-- Card 3: Injury -->
     <div class="hp-card reveal">
-      <div class="hp-card-icon"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2v10M12 2l-4 4M12 2l4 4"/><path d="M4 20h16"/></svg></div>
-      <h3>Weekly Jump Test</h3>
-      <p>A 30-second countermovement jump tracks neuromuscular fatigue week over week. The simplest signal of whether your body is ready to train hard.</p>
-      <div class="hp-metric-row">
-        <div>
-          <div class="hp-metric-num">41<span style="font-size:18px;font-weight:700">cm</span></div>
-          <div class="hp-metric-label">Jump height · this week</div>
+      <div class="hp-card-icon" style="background:#FDEAEA"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+      <h3>Injury</h3>
+      <p>How prone you might be — from your faults. A 3D body map flags stress zones session by session, so you spot warning signs before they become injuries.</p>
+      <div style="margin-top:14px;border-radius:14px;overflow:hidden;background:#F0EDE6;padding:14px 10px 8px">
+        <svg viewBox="0 0 220 310" width="100%" style="display:block;max-height:220px" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bodyGrad2" cx="45%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#f5f4f2"/>
+              <stop offset="60%" stop-color="#dedad4"/>
+              <stop offset="100%" stop-color="#b8b2a8"/>
+            </radialGradient>
+            <radialGradient id="ambGrad2" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#E8912B" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#E8912B" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="grnGrad2" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#17A66E" stop-opacity="0.80"/>
+              <stop offset="100%" stop-color="#17A66E" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="softBlur2"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <ellipse cx="110" cy="295" rx="68" ry="12" fill="#1a1f2e" opacity="0.55"/>
+          <path d="M148,105 C158,105 175,108 185,112 C192,115 195,120 193,126 C191,131 186,133 179,130 C170,126 158,122 148,120 Z" fill="url(#bodyGrad2)"/>
+          <path d="M72,105 C62,105 45,108 35,112 C28,115 25,120 27,126 C29,131 34,133 41,130 C50,126 62,122 72,120 Z" fill="url(#bodyGrad2)"/>
+          <ellipse cx="191" cy="128" rx="8" ry="6" fill="url(#bodyGrad2)"/>
+          <ellipse cx="29" cy="128" rx="8" ry="6" fill="url(#bodyGrad2)"/>
+          <path d="M82,95 L82,185 C82,190 86,195 90,197 L110,200 L130,197 C134,195 138,190 138,185 L138,95 C138,90 134,86 130,84 L110,80 L90,84 C86,86 82,90 82,95 Z" fill="url(#bodyGrad2)"/>
+          <rect x="103" y="68" width="14" height="20" rx="6" fill="url(#bodyGrad2)"/>
+          <ellipse cx="110" cy="55" rx="22" ry="26" fill="url(#bodyGrad2)"/>
+          <path d="M110,200 L122,200 C126,200 130,204 130,208 L130,268 C130,274 126,278 122,278 L118,278 C114,278 110,274 110,268 Z" fill="url(#bodyGrad2)"/>
+          <path d="M110,200 L98,200 C94,200 90,204 90,208 L90,268 C90,274 94,278 98,278 L102,278 C106,278 110,274 110,268 Z" fill="url(#bodyGrad2)"/>
+          <ellipse cx="120" cy="280" rx="10" ry="5" fill="url(#bodyGrad2)"/>
+          <ellipse cx="100" cy="280" rx="10" ry="5" fill="url(#bodyGrad2)"/>
+          <path d="M86,172 L134,172 L134,205 C134,210 130,214 125,214 L115,217 L105,217 L95,214 C90,214 86,210 86,205 Z" fill="#3a4055" opacity="0.75"/>
+          <ellipse cx="128" cy="188" rx="18" ry="16" fill="url(#ambGrad2)" filter="url(#softBlur2)"/>
+          <ellipse cx="94" cy="240" rx="11" ry="11" fill="url(#grnGrad2)" filter="url(#softBlur2)"/>
+          <ellipse cx="110" cy="168" rx="16" ry="10" fill="url(#grnGrad2)" filter="url(#softBlur2)" opacity="0.45"/>
+          <path d="M110,85 C110,85 112,120 112,170" stroke="rgba(0,0,0,0.06)" stroke-width="8" fill="none"/>
+        </svg>
+        <div style="display:flex;justify-content:center;gap:14px;margin-top:4px">
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#55514a;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:#17A66E;flex-shrink:0"></span>Low</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#55514a;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:#E8912B;flex-shrink:0"></span>Watch</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#55514a;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:#E8412B;flex-shrink:0"></span>High</span>
         </div>
-        <div class="hp-metric-status">+2cm vs last week</div>
+      </div>
+    </div>
+
+    <!-- Card 4: Movement Age -->
+    <div class="hp-card reveal">
+      <div class="hp-card-icon" style="background:#FEF3E2"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8912B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <h3>Movement Age</h3>
+      <p>How your body moves vs. its years. We calculate a movement age from your scores — lower than your birthday is the goal.</p>
+      <div class="hp-metric-row" style="margin-top:16px">
+        <div>
+          <div class="hp-metric-num" style="color:var(--green-ink)">28</div>
+          <div class="hp-metric-label">Movement age</div>
+        </div>
+        <div>
+          <div class="hp-metric-num" style="color:var(--ink2);font-size:28px">34</div>
+          <div class="hp-metric-label">Actual age</div>
+        </div>
+        <div class="hp-metric-status" style="color:var(--green-ink)">−6 yrs</div>
       </div>
     </div>
 
@@ -482,7 +492,7 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
     <div class="rcard reveal">
       <div class="rtag" style="background:var(--green-soft);color:var(--green-ink)">Live</div>
       <h3>Movement Age</h3>
-      <p>A single number that tells you whether you're moving younger or older than your years. Formm computes your Movement Age from your scores across sessions — once you have enough data, it updates every time you train. A score of 80 on a 47-year-old, for example, means your movement matches your age. The more sessions you log, the sharper it gets.</p>
+      <p>A single number that tells you whether you're moving younger or older than your years. Formm computes your Movement Age from your scores across sessions — once you have enough data, it updates every time you train.</p>
     </div>
     <div class="rcard reveal">
       <div class="rtag" style="background:var(--amber-soft,#F7ECD9);color:var(--amber)">Coming soon</div>
@@ -494,10 +504,13 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
 
 <!-- WHY (differentiator, our framing) -->
 <section class="diff" id="why"><div class="wrap">
-  <div class="head reveal"><h2>A number only means something if it's real.</h2></div>
-  <div class="dpair">
-    <div class="dcard them reveal"><div class="t">A guess</div><h3>Estimated</h3><p>Inferred from a wrist, from averages, from assumptions. A number that isn't really measuring you.</p></div>
-    <div class="dcard us reveal"><div class="t">Formm</div><h3>Measured</h3><p>We watch the real movement. If the camera can't see you clearly, we say so — we never score what we didn't measure. A number you can trust, because it's yours.</p></div>
+  <div class="head reveal" style="margin-bottom:0;padding-bottom:36px;border-bottom:1px solid var(--line)">
+    <div class="eyebrow" style="margin-bottom:16px">Making Movement Measurable</div>
+    <h2>Strength has a number.<br>Speed has a number.<br><span style="color:var(--green-ink)">Form never did.</span></h2>
+    <p style="font-size:18px;color:var(--ink2);margin-top:20px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6">How much you lift, how fast you run — both are numbers. But how well you move was always a feeling. We've made it measurable.</p>
+  </div>
+  <div class="dpair" style="justify-content:center;margin-top:46px">
+    <div class="dcard us reveal" style="max-width:560px"><div class="t">Formm</div><h3>Measured</h3><p>We watch the real movement. If the camera can't see you clearly, we say so — we never score what we didn't measure. A number you can trust, because it's yours.</p></div>
   </div>
 </div></section>
 
@@ -526,12 +539,6 @@ body{text-rendering:optimizeLegibility;font-feature-settings:'ss01','cv11';lette
       <h3>Sneh Jha Nigam</h3>
       <div class="trole">Brand &amp; Growth</div>
       <p class="tbio">Brand strategist and growth lead shaping how Formm shows up — from identity to community. Believes that how you present a product is as important as what it does.</p>
-    </div>
-    <div class="tcard reveal">
-      <div class="tavatar">PR</div>
-      <h3>Dr. Poornima Raman</h3>
-      <div class="trole">Sports Science</div>
-      <p class="tbio">Sports scientist and movement specialist who built the measurement logic behind Formm's scores. If the numbers mean something real, it's because of her.</p>
     </div>
   </div>
 </div></section>
@@ -604,7 +611,7 @@ drawSkel(0);
 
 // ===== THE MEASURE SEQUENCE =====
 const STEPS=[
- {step:"01 · Movement",title:"Raw movement, seen.",body:"Your phone camera reads your body's movement — no sensor, no wearable. Just the movement itself.",lit:0,score:false},
+ {step:"01 · Movement",title:"Raw movement, seen.",body:"Your phone camera reads your body's movement. Just the movement itself.",lit:0,score:false},
  {step:"02 · Measurement",title:"Every joint, measured.",body:"We compute the angles that matter for your exercise, and read each parameter against the target for that movement.",lit:2,score:false},
  {step:"03 · Parameters",title:"Four reads, per rep.",body:"Range, depth, balance, stability — each becomes a value. The raw movement is now data.",lit:4,score:false},
  {step:"04 · Score",title:"One number. Yours.",body:"The parameters combine into your Formm Score — our measure of how you moved, against your own normal.",lit:4,score:true},
@@ -650,10 +657,10 @@ function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t
  const imgs=[...document.querySelectorAll('.reelimg')];
  const dots=[...document.querySelectorAll('.rdot')];
  const cap=document.getElementById('reelCap');
- const caps=["Select an exercise", "Rep-by-rep analysis", "Your Formm Score", "Simple to start", "A complete app"];
+ const caps=["Select an exercise", "Rep-by-rep analysis", "Your Formm Score", "A complete app"];
  let ri=0,timer;
  function show(n){ri=n;imgs.forEach((im,i)=>im.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i===n));if(cap)cap.textContent=caps[n];}
- function next(){show((ri+1)%imgs.length);}
+ function next(){show((ri+1)%dots.length);}
  function start(){timer=setInterval(next,2600);}
  dots.forEach((d,i)=>d.addEventListener('click',()=>{clearInterval(timer);show(i);start();}));
  if(imgs.length){show(0);start();}
